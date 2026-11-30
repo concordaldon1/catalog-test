@@ -392,14 +392,15 @@ function recordHeaderMovement(delta){
 function handleWindowScroll(){
   var current = window.scrollY, delta = current - lastScrollPosition;
   lastScrollPosition = current;
+  // Header resizing can move the page to the top without an upward gesture.
+  var now = performance.now();
+  if (now < ignoreScrollUntil || now < directInputUntil) return;
   if (current <= 2 && delta < 0){
     headerIntentDirection = 0;
     headerIntentDistance = 0;
     setHeaderCollapsed(false);
     return;
   }
-  var now = performance.now();
-  if (now < ignoreScrollUntil || now < directInputUntil) return;
   recordHeaderMovement(delta);
 }
 function isHeaderControl(target){ return target && target.closest && target.closest('input,select,button'); }
