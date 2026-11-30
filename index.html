@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Inter",syste
 body.drawer-open{overflow:hidden;-webkit-user-select:none;user-select:none}
 body.drawer-open *{-webkit-user-select:none;user-select:none}
 header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:0}
-.header-inner{max-width:1280px;margin:0 auto;padding:24px 16px 12px;max-height:320px;overflow:hidden;opacity:1;visibility:visible;transition:max-height .2s ease,padding .2s ease,opacity .16s ease,visibility 0s linear}
+.header-inner{max-width:1280px;margin:0 auto;padding:24px 16px 12px}
 .brand-banner{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:12px max(16px,calc((100% - 1280px)/2 + 16px));border:0;border-radius:0;background:var(--accent-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .brand-text{display:flex;flex-direction:column;gap:1px;min-width:0}
 .banner-toggle{margin-left:auto;flex:none;padding-left:8px;color:var(--mute);font-size:16px;line-height:1;transition:transform .2s ease}
@@ -29,7 +29,8 @@ h1{margin:0;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.02em
 #q{grid-column:1;grid-row:1}
 #sort{grid-column:2;grid-row:1;width:100%}
 .filter-row{grid-column:1/-1;grid-row:2}
-header.filters-collapsed .header-inner{max-height:0;padding-top:0;padding-bottom:0;opacity:0;visibility:hidden;pointer-events:none;transition:max-height .2s ease,padding .2s ease,opacity .16s ease,visibility 0s linear .2s}
+/* Switch the controls and their space together to avoid blank sticky-header frames. */
+header.filters-collapsed .header-inner{display:none}
 .filter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #style-picker-trigger{display:none;align-items:center;justify-content:space-between;gap:8px;min-width:0;text-align:left;background:var(--elevated);color:var(--ink);border-color:var(--line);font-weight:400}
 #style-picker-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
