@@ -14,9 +14,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Inter",syste
 body.drawer-open{overflow:hidden;-webkit-user-select:none;user-select:none}
 body.drawer-open *{-webkit-user-select:none;user-select:none}
 header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:0}
-.header-collapse{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s ease}
-.header-clip{min-height:0;overflow:hidden;overflow-y:auto;max-height:calc(100vh - 88px);max-height:calc(100svh - 88px);overscroll-behavior:contain}
-.header-inner{max-width:1280px;margin:0 auto;padding:24px 16px 12px}
+.header-collapse{height:var(--header-height,auto);overflow:hidden;transition:height .22s ease}
+.header-clip{height:100%;overflow:hidden}
+.header-inner{max-width:1280px;margin:0 auto;padding:24px 16px 12px;max-height:calc(100vh - 88px);max-height:calc(100svh - 88px);overflow-y:auto;overscroll-behavior:contain}
 .brand-banner{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:12px max(16px,calc((100% - 1280px)/2 + 16px));border:0;border-radius:0;background:var(--accent-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .brand-text{display:flex;flex-direction:column;gap:1px;min-width:0}
 .banner-toggle{margin-left:auto;flex:none;padding-left:8px;color:var(--mute);font-size:16px;line-height:1;transition:transform .2s ease}
@@ -31,7 +31,7 @@ h1{margin:0;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.02em
 #q{grid-column:1;grid-row:1}
 #sort{grid-column:2;grid-row:1;width:100%}
 .filter-row{grid-column:1/-1;grid-row:2}
-header.filters-collapsed .header-collapse{grid-template-rows:0fr}
+header.filters-collapsed .header-collapse{height:0}
 .filter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #style-picker-trigger{display:none;align-items:center;justify-content:space-between;gap:8px;min-width:0;text-align:left;background:var(--elevated);color:var(--ink);border-color:var(--line);font-weight:400}
 #style-picker-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -379,11 +379,22 @@ window.addEventListener('resize', function(){
 });
 var brandHeader = document.querySelector('header');
 var headerPanel = document.querySelector('.header-collapse'), headerTransitioning = false;
+var headerInner = document.getElementById('header-inner');
+function syncHeaderHeight(){
+  headerPanel.style.setProperty('--header-height', Math.ceil(headerInner.getBoundingClientRect().height) + 'px');
+}
+syncHeaderHeight();
+if ('ResizeObserver' in window){
+  new ResizeObserver(syncHeaderHeight).observe(headerInner);
+} else {
+  window.addEventListener('resize', syncHeaderHeight);
+  if (document.fonts) document.fonts.ready.then(syncHeaderHeight);
+}
 headerPanel.addEventListener('transitionrun', function(event){
-  if (event.target === headerPanel && event.propertyName === 'grid-template-rows') headerTransitioning = true;
+  if (event.target === headerPanel && event.propertyName === 'height') headerTransitioning = true;
 });
 function finishHeaderTransition(event){
-  if (event.target !== headerPanel || event.propertyName !== 'grid-template-rows') return;
+  if (event.target !== headerPanel || event.propertyName !== 'height') return;
   headerTransitioning = false;
   ignoreScrollUntil = performance.now() + 100;
   lastScrollPosition = window.scrollY;
@@ -446,7 +457,7 @@ function handleWindowScroll(){
 function isHeaderControl(target){
   if (!target || !target.closest) return false;
   if (target.closest('input,select,button')) return true;
-  var panel = target.closest('.header-clip');
+  var panel = target.closest('.header-inner');
   return panel && panel.scrollHeight > panel.clientHeight + 1;
 }
 function drawerIsOpen(){ return !document.getElementById('style-drawer').hidden; }
