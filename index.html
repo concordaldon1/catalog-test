@@ -17,16 +17,16 @@ header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1
 .header-collapse{height:var(--header-height,auto);overflow:hidden;transition:height .22s ease}
 .header-clip{height:100%;overflow:hidden}
 .header-inner{max-width:1280px;margin:0 auto;padding:24px 16px 12px;max-height:calc(100vh - 88px);max-height:calc(100svh - 88px);overflow-y:auto;overscroll-behavior:contain}
-.brand-banner{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:12px max(16px,calc((100% - 1280px)/2 + 16px));border:0;border-radius:0;background:var(--accent-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-.brand-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand-banner{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0;padding:8px max(16px,calc((100% - 1280px)/2 + 16px));border:0;border-radius:0;background:var(--accent-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.brand-text{display:block;min-width:0}
 .banner-toggle{margin-left:auto;flex:none;padding-left:8px;color:var(--mute);font-size:16px;line-height:1;transition:transform .2s ease}
 header.filters-collapsed .banner-toggle{transform:rotate(180deg)}
 .brand-mark{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:0;background:#0d625c;color:#fff;font-size:14px;font-weight:700}
 .brand-name{font-size:16px;font-weight:600;letter-spacing:.05em}
 .heading-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 h1{margin:0;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
-.asof{margin:0;color:var(--mute);font-size:12px;line-height:1.3;font-weight:400}
-.asof.warn{color:var(--bad)}
+
+
 .filters{display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:44px auto;gap:8px;margin-top:10px}
 #q{grid-column:1;grid-row:1}
 #sort{grid-column:2;grid-row:1;width:100%}
@@ -94,7 +94,7 @@ img.ph{cursor:zoom-in}
 @media(min-width:900px){main{padding-top:18px}}
 @media(max-width:1100px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.header-inner{padding:21px 12px 10px}.brand-banner{min-height:56px;padding:10px 12px;gap:10px}.brand-mark{width:36px;height:36px}.brand-name{font-size:15px}.filters{grid-template-columns:minmax(0,1fr);grid-template-rows:44px auto 44px}.filters #q{grid-column:1;grid-row:1}.filters #sort{grid-column:1;grid-row:3;width:100%;font-size:14px;padding-left:12px;padding-right:12px}.filters .filter-row{grid-column:1;grid-row:2}.heading-row{align-items:center}h1{font-size:20px}.asof{font-size:11px}main{padding:12px 10px 24px}.grp{display:block}.top{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(82px,auto);gap:10px;padding:14px}.ph{width:92px;height:92px;object-fit:cover}.ph.wide-preview{width:92px;object-fit:cover}.tot{display:block;min-width:82px;text-align:right}.tot .meta:first-child,.tot b{display:block;text-align:right}.tot b{font-size:20px}.filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-row select{font-size:14px;padding-left:8px;padding-right:22px}#sty{display:none}#style-picker-trigger{display:flex;font-size:14px;padding-left:8px;padding-right:10px}#wdt{grid-column:1/-1}summary{padding:11px 12px}td,th{padding:9px 12px}}
+@media(max-width:520px){.header-inner{padding:21px 12px 10px}.brand-banner{min-height:52px;padding:8px 12px;gap:10px}.brand-mark{width:36px;height:36px}.brand-name{font-size:15px}.filters{grid-template-columns:minmax(0,1fr);grid-template-rows:44px auto 44px}.filters #q{grid-column:1;grid-row:1}.filters #sort{grid-column:1;grid-row:3;width:100%;font-size:14px;padding-left:12px;padding-right:12px}.filters .filter-row{grid-column:1;grid-row:2}.heading-row{align-items:center}h1{font-size:20px}main{padding:12px 10px 24px}.grp{display:block}.top{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(82px,auto);gap:10px;padding:14px}.ph{width:92px;height:92px;object-fit:cover}.ph.wide-preview{width:92px;object-fit:cover}.tot{display:block;min-width:82px;text-align:right}.tot .meta:first-child,.tot b{display:block;text-align:right}.tot b{font-size:20px}.filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-row select{font-size:14px;padding-left:8px;padding-right:22px}#sty{display:none}#style-picker-trigger{display:flex;font-size:14px;padding-left:8px;padding-right:10px}#wdt{grid-column:1/-1}summary{padding:11px 12px}td,th{padding:9px 12px}}
 @media(max-width:360px){.top{grid-template-columns:80px minmax(0,1fr) minmax(74px,auto);gap:8px;padding:12px}.ph{width:80px;height:80px}.ph.wide-preview{width:80px;height:80px}.tot{min-width:74px}.tot b{font-size:18px}}
 /* Compact rows also suit zoomed desktop windows and short laptop screens. */
 @media (min-width:521px) and (max-width:760px), (min-width:761px) and (max-height:650px){
@@ -116,7 +116,7 @@ img.ph{cursor:zoom-in}
 </head>
 <body>
 <header>
-  <div class="brand-banner" id="brand-banner" role="button" tabindex="0" aria-controls="header-inner" aria-expanded="true"><span class="brand-mark" aria-hidden="true">CM</span><span class="brand-text"><span class="brand-name">CARPETMARTS AMERICA</span><span class="asof" id="asof">Inventory as of: loading…</span></span><span class="banner-toggle" aria-hidden="true">▴</span></div>
+  <div class="brand-banner" id="brand-banner" role="button" tabindex="0" aria-controls="header-inner" aria-expanded="true"><span class="brand-mark" aria-hidden="true">CM</span><span class="brand-text"><span class="brand-name">CARPETMARTS AMERICA</span></span><span class="banner-toggle" aria-hidden="true">▴</span></div>
   <div class="header-collapse"><div class="header-clip">
   <div class="header-inner" id="header-inner">
     <div class="heading-row">
@@ -522,19 +522,20 @@ outEl.addEventListener('keydown', function(e){ if ((e.key === 'Enter' || e.key =
 lb.addEventListener('click', closeLb);
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !lb.hidden) closeLb(); });
 
+// Available in F12 > Console for upload checks; omitted from the customer-facing page.
 fetch('inventory_date.txt?t=' + Date.now()).then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){
-  var d = new Date(t.trim()), el = document.getElementById('asof');
+  var timestamp = t.trim(), d = new Date(timestamp);
   if (isNaN(d)) throw 0;
-  el.textContent = 'Inventory as of: ' + d.toLocaleString(undefined, {
-  year: 'numeric',
-  month: 'short',
-  day: 'numeric',
-  hour: 'numeric',
-  minute: '2-digit',
-  timeZoneName: 'short'
-});
+  console.info('[Catalog] Inventory as of: ' + d.toLocaleString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short'
+  }) + ' (export timestamp: ' + timestamp + ')');
 }).catch(function(){
-  var el = document.getElementById('asof'); el.textContent = 'Inventory date unavailable'; el.classList.add('warn');
+  console.warn('[Catalog] Inventory date unavailable. Check inventory_date.txt.');
 });
 
 fetch(PHOTO_MANIFEST).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(files){
